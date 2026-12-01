@@ -52,7 +52,7 @@ index.html             Page metadata and structured data
 
 ## Deployment
 
-Run `npm run build` and deploy the generated `dist/` directory to a static host such as GitHub Pages, Cloudflare Pages, or Vercel. No backend service is required. The Google Fonts stylesheet is loaded from Google Fonts; the page falls back to local sans-serif and monospace fonts if it is unavailable.
+GitHub Pages deployment is configured in `.github/workflows/deploy.yml`. Push to `main` or `master`, or start the workflow manually from the Actions tab. The workflow builds the app and deploys `dist/`; the Vite base path is configured for `https://arifkhan-cloud.github.io/rif-portfolio/`. In repository settings, set Pages → Build and deployment → Source to **GitHub Actions**. The first run appears in Actions after the workflow is pushed. No backend service is required. The Google Fonts stylesheet is loaded from Google Fonts; the page falls back to local sans-serif and monospace fonts if it is unavailable.
 
 ## Accessibility and SEO
 

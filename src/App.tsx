@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState, type FormEvent, type MouseEvent } from 'react'
 import {
   ArrowDown, ArrowDownRight, ArrowLeft, ArrowRight, ArrowUpRight, ArrowUp,
-  Atom, Braces, Check, ChevronDown, Code2, Cpu, Database, ExternalLink,
-  Github, Layers3, Linkedin, Menu, MessageCircle, MousePointer2, Radio,
-  Send, Sparkles, X,
+  Atom, Braces, Check, Code2, Cpu, Database, ExternalLink,
+  Layers3, Menu, MessageCircle, MousePointer2, Radio,
+  Sparkles, X,
 } from 'lucide-react'
-import { personalInfo, processSteps, projects, services, skillGroups, socialLinks } from './data/siteConfig'
+import { personalInfo, processSteps, projects, services, skillGroups } from './data/siteConfig'
 
 type Project = (typeof projects)[number]
 
@@ -79,22 +79,23 @@ function App() {
     event.preventDefault()
     const fields = new FormData(event.currentTarget)
     const name = String(fields.get('name') ?? '').trim()
-    const email = String(fields.get('email') ?? '').trim()
     const phone = String(fields.get('phone') ?? '').trim()
     const type = String(fields.get('projectType') ?? '')
     const budget = String(fields.get('budget') ?? '').trim()
     const description = String(fields.get('description') ?? '').trim()
-    const contactMethod = String(fields.get('contactMethod') ?? '')
-    const message = `Hello ${personalInfo.name},\n\nI'd like to discuss a project.\n\nName: ${name}\nEmail: ${email}\nPhone: ${phone || 'Not provided'}\nProject type: ${type}\nBudget: ${budget || 'Not specified'}\nPreferred contact: ${contactMethod}\n\nProject details:\n${description}\n\nPlease let me know a suitable next step.`
+    const message = `Hello ${personalInfo.name},\n\nI'd like to discuss a project.\n\nName: ${name}\nMy WhatsApp: ${phone}\nProject type: ${type}\nBudget: ${budget || 'Not specified'}\n\nProject details:\n${description}\n\nPlease let me know a suitable next step.`
     const phoneNumber = personalInfo.whatsappNumber.replace(/\D/g, '')
-    if (contactMethod === 'WhatsApp' && phoneNumber) {
-      window.open(`https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer')
+    if (!phoneNumber) {
+      setFormMessage('WhatsApp contact is not configured yet. Add a number in src/data/siteConfig.ts.')
+      return
+    }
+
+    const popup = window.open(`https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`, '_blank')
+    if (popup) {
+      popup.opener = null
       setFormMessage('Your project request is ready in WhatsApp. Send the message there to complete your enquiry.')
-    } else if (personalInfo.email) {
-      window.location.href = `mailto:${personalInfo.email}?subject=${encodeURIComponent(`Project enquiry — ${type}`)}&body=${encodeURIComponent(message)}`
-      setFormMessage('Your email draft is ready. Send it from your email app to complete your enquiry.')
     } else {
-      setFormMessage('Contact details are not configured yet. Please check back soon.')
+      setFormMessage('Your browser blocked the WhatsApp window. Allow pop-ups to continue.')
     }
   }
 
@@ -202,16 +203,15 @@ function App() {
       <section id="contact" className="contact-section">
         <div className="contact-orb orb-left" /><div className="contact-orb orb-right" />
         <div className="contact-inner">
-          <div className="contact-intro reveal"><p className="eyebrow"><span className="status-pulse" /> YOUR IDEA STARTS HERE</p><h2>You have an idea.<br />I have the tools.<br /><span>Let's build it.</span></h2><p>Have a website idea, an application requirement or a business problem that needs a digital solution? Let's talk about it.</p><div className="contact-links">{personalInfo.email && <a href={`mailto:${personalInfo.email}`}><Send size={16} />{personalInfo.email}<ArrowUpRight size={15} /></a>}{personalInfo.whatsappNumber && <a href={`https://wa.me/${personalInfo.whatsappNumber.replace(/\D/g, '')}`} target="_blank" rel="noreferrer"><MessageCircle size={16} />WhatsApp<ArrowUpRight size={15} /></a>}{socialLinks.map((social) => <a key={social.label} href={social.url} target="_blank" rel="noreferrer"><ExternalLink size={16} />{social.label}<ArrowUpRight size={15} /></a>)}{!personalInfo.email && !personalInfo.whatsappNumber && socialLinks.length === 0 && <span className="contact-config-note">Contact links are being configured. Use the enquiry form and select your preferred method once setup is complete.</span>}</div></div>
+          <div className="contact-intro reveal"><p className="eyebrow"><span className="status-pulse" /> YOUR IDEA STARTS HERE</p><h2>You have an idea.<br />I have the tools.<br /><span>Let's build it.</span></h2><p>Have a website idea, an application requirement or a business problem that needs a digital solution? Let&apos;s talk about it.</p><div className="contact-links">{personalInfo.whatsappNumber ? <a href={`https://wa.me/${personalInfo.whatsappNumber.replace(/\D/g, '')}`} target="_blank" rel="noreferrer"><MessageCircle size={16} />Chat on WhatsApp<ArrowUpRight size={15} /></a> : <span className="contact-config-note">Add a WhatsApp number in the site configuration to enable project enquiries.</span>}</div></div>
           <form className="contact-form reveal" onSubmit={submitEnquiry}>
             <div className="form-topline"><span>PROJECT ENQUIRY</span><span>RIF / 2026</span></div>
-            <div className="form-row"><label>Your name<input name="name" required autoComplete="name" placeholder="How should I address you?" /></label><label>Email address<input name="email" type="email" required autoComplete="email" placeholder="you@example.com" /></label></div>
-            <div className="form-row"><label>WhatsApp / Phone <span className="optional">(optional)</span><input name="phone" type="tel" autoComplete="tel" placeholder="+ country code" /></label><label>Project type<select name="projectType" defaultValue="Website" required><option>Website</option><option>Web Application</option><option>E-Commerce</option><option>Dashboard / Management System</option><option>Automation / IoT</option><option>Other</option></select></label></div>
-            <div className="form-row"><label>Estimated budget <span className="optional">(optional)</span><select name="budget" defaultValue=""><option value="">Prefer to discuss</option><option>Under ₹25,000</option><option>₹25,000 – ₹75,000</option><option>₹75,000 – ₹2,00,000</option><option>₹2,00,000+</option></select></label><label>Preferred contact<select name="contactMethod" defaultValue={personalInfo.whatsappNumber ? 'WhatsApp' : 'Email'}><option>WhatsApp</option><option>Email</option></select></label></div>
+            <div className="form-row"><label>Your name<input name="name" required autoComplete="name" placeholder="How should I address you?" /></label><label>Your WhatsApp number<input name="phone" type="tel" autoComplete="tel" required placeholder="+ country code" /></label></div>
+            <div className="form-row"><label>Project type<select name="projectType" defaultValue="Website" required><option>Website</option><option>Web Application</option><option>E-Commerce</option><option>Dashboard / Management System</option><option>Automation / IoT</option><option>Other</option></select></label><label>Estimated budget <span className="optional">(optional)</span><select name="budget" defaultValue=""><option value="">Prefer to discuss</option><option>Under ₹25,000</option><option>₹25,000 – ₹75,000</option><option>₹75,000 – ₹2,00,000</option><option>₹2,00,000+</option></select></label></div>
             <label className="form-wide">Tell me about your idea<textarea name="description" rows={4} required placeholder="What are you hoping to build or solve?" /></label>
             {formMessage && <p className="form-feedback" role="status">{formMessage}</p>}
-            <button className="button button-submit" type="submit">Start a conversation <ArrowUpRight size={17} /></button>
-            <p className="form-footnote">Submitting opens a prepared message in your chosen app. Nothing is sent or stored by this site.</p>
+            <button className="button button-submit" type="submit">Continue on WhatsApp <MessageCircle size={17} /></button>
+            <p className="form-footnote">A prepared WhatsApp message opens for you to review and send. Nothing is sent or stored by this site.</p>
           </form>
         </div>
       </section>
