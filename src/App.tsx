@@ -17,6 +17,14 @@ const navigation = [
   ['Contact', '#contact'],
 ]
 
+function RifWordmark({ className = '' }: { className?: string }) {
+  return (
+    <span className={`rif-wordmark ${className}`}>
+      <span className="rif-brace">{'{'}</span>r<span className="rif-i">ı<i aria-hidden="true" /></span>f<span className="rif-brace">{'}'}</span>
+    </span>
+  )
+}
+
 function App() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [activeSection, setActiveSection] = useState('home')
@@ -107,7 +115,7 @@ function App() {
 
   return <div className="portfolio">
     <header className="topbar">
-      <a className="wordmark" href="#home" aria-label="RIF home"><span>R</span>IF<i>.</i></a>
+      <a className="wordmark" href="#home" aria-label="rif home"><RifWordmark /></a>
       <nav className="desktop-nav" aria-label="Main navigation">
         {navigation.map(([label, href]) => <a className={activeSection === href.slice(1) ? 'nav-active' : ''} key={label} href={href}>{label}</a>)}
       </nav>
@@ -122,9 +130,9 @@ function App() {
         <div className="hero-glow hero-glow-b" />
         <div className="hero-inner">
           <div className="hero-copy">
-            <div className="eyebrow hero-label"><span className="status-pulse" />RIF — DIGITAL EXPERIENCES & ENGINEERING</div>
-            <h1 className="hero-title"><span className="hero-line">IDEAS INTO</span><span className="hero-line hero-line-accent">DIGITAL <em>REALITY.</em></span></h1>
-            <p className="hero-intro">I'm <strong>Arif Ikbal Khan</strong>, a full-stack developer with an engineering mindset. I turn ideas into beautiful, functional websites, applications and digital solutions.</p>
+            <div className="eyebrow hero-label"><span className="status-pulse" /><RifWordmark /> <span>— DIGITAL EXPERIENCES &amp; ENGINEERING</span></div>
+            <h1 className="hero-title"><span className="hero-line">HEY, I&apos;M <em>@rif.</em></span><span className="hero-line">I BUILD DIGITAL</span><span className="hero-line hero-line-accent">THINGS THAT <em>MATTER.</em></span></h1>
+            <p className="hero-intro">I&apos;m <strong>Arif Ikbal Khan</strong>, a full-stack Java developer with an engineering mindset. I turn ideas into useful, thoughtful websites, applications and digital solutions.</p>
             <div className="hero-roles"><span>Full-Stack Developer</span><i /><span>Creative Technologist</span><i /><span>Digital Problem Solver</span></div>
             <div className="hero-actions"><a className="button button-lime" href="#projects">Explore my work <ArrowDownRight size={17} /></a><a className="button button-ghost" href="#contact">Let's build something <ArrowUpRight size={16} /></a></div>
             {personalInfo.availability && <div className="availability"><span />Open to freelance projects</div>}
@@ -133,7 +141,7 @@ function App() {
             <div className="art-grid" />
             <div className="art-orbit orbit-outer"><span /><span /><span /></div>
             <div className="art-orbit orbit-inner" />
-            <div className="art-core"><div className="core-inner"><span>R</span><i /></div></div>
+            <div className="art-core"><div className="core-inner"><RifWordmark className="core-wordmark" /><span className="core-caption">IDEAS / CODE / REALITY</span></div></div>
             <div className="art-chip chip-code"><Braces size={16} /><span>build<span className="code-punc">()</span></span></div>
             <div className="art-chip chip-react"><Atom size={17} /><span>curiosity</span></div>
             <div className="art-chip chip-circuit"><Cpu size={16} /><span>engineering</span></div>
@@ -151,7 +159,7 @@ function App() {
       <section id="about" className="section about-section">
         <div className="section-meta reveal"><span className="section-index">01 / THE PERSON</span><span className="meta-rule" /><span>ABOUT RIF</span></div>
         <div className="about-layout">
-          <div className="about-title reveal"><p className="eyebrow">ENGINEERING MIND.<br />CREATIVE THINKING.</p><h2>Developer<br /><span>hands.</span></h2><div className="title-stamp"><span>RIF</span><small>BUILD WITH INTENT</small></div></div>
+          <div className="about-title reveal"><p className="eyebrow">ENGINEERING MIND.<br />CREATIVE THINKING.</p><h2>Developer<br /><span>hands.</span></h2><div className="title-stamp"><RifWordmark /><small>BUILD WITH INTENT</small></div></div>
           <div className="about-copy reveal"><p className="about-lead">I build digital things with the curiosity of an engineer and the care of a maker.</p><p>My background in Electronics and Communication Engineering, together with an M.Tech degree, shaped how I approach technology: with curiosity, logical thinking and a passion for solving real-world problems.</p><p>Today, I focus on building modern websites, web applications and digital solutions that help people bring ideas to life. I enjoy the whole journey — understanding a problem, planning the structure, shaping the experience and developing something useful.</p><div className="education-card"><span className="education-icon"><Cpu size={19} /></span><span><small>EDUCATION</small><b>{personalInfo.education}</b></span><ArrowUpRight size={17} /></div></div>
         </div>
         <div className="idea-rail reveal"><span>ENGINEERING</span><i><ArrowRight size={16} /></i><span>LOGIC</span><i><ArrowRight size={16} /></i><span>CODE</span><i><ArrowRight size={16} /></i><span className="lime">DIGITAL EXPERIENCE</span></div>
@@ -178,7 +186,7 @@ function App() {
       <section id="skills" className="section skills-section">
         <div className="section-meta reveal"><span className="section-index">04 / TOOLKIT</span><span className="meta-rule" /><span>MY DIGITAL TOOLBOX</span></div>
         <div className="skills-intro reveal"><p className="eyebrow">TOOLS SERVE THE IDEA</p><h2>Curiosity is the<br /><span>core technology.</span></h2><p>A practical toolkit that grows with the projects I take on. No arbitrary percentages — just tools and concepts I work with.</p></div>
-        <div className="skills-orbit-wrap reveal"><div className="skills-orbit"><div className="orbit-ring ring-a" /><div className="orbit-ring ring-b" /><div className="orbit-center"><span>RIF</span><small>TOOLKIT</small></div><span className="orbit-node node-1"><Code2 /></span><span className="orbit-node node-2"><Braces /></span><span className="orbit-node node-3"><Layers3 /></span><span className="orbit-node node-4"><Database /></span><span className="orbit-node node-5"><Cpu /></span></div><div className="skills-groups">{skillGroups.map((group, index) => <div className="skill-group" key={group.name}><div><span className="skill-index">0{index + 1}</span><h3>{group.name}</h3></div><div className="skill-tags">{group.items.map((skill) => <span key={skill}>{skill}</span>)}</div></div>)}</div></div>
+        <div className="skills-orbit-wrap reveal"><div className="skills-orbit"><div className="orbit-ring ring-a" /><div className="orbit-ring ring-b" /><div className="orbit-center"><RifWordmark /><small>TOOLKIT</small></div><span className="orbit-node node-1"><Code2 /></span><span className="orbit-node node-2"><Braces /></span><span className="orbit-node node-3"><Layers3 /></span><span className="orbit-node node-4"><Database /></span><span className="orbit-node node-5"><Cpu /></span></div><div className="skills-groups">{skillGroups.map((group, index) => <div className="skill-group" key={group.name}><div><span className="skill-index">0{index + 1}</span><h3>{group.name}</h3></div><div className="skill-tags">{group.items.map((skill) => <span key={skill}>{skill}</span>)}</div></div>)}</div></div>
       </section>
 
       <section id="process" className="section process-section">
@@ -218,14 +226,14 @@ function App() {
     </main>
 
     <footer className="footer">
-      <div className="footer-main"><a className="wordmark footer-mark" href="#home"><span>R</span>IF<i>.</i></a><p>Building meaningful digital experiences,<br />one idea at a time.</p><div className="footer-links"><a href="#about">About</a><a href="#services">Services</a><a href="#projects">Projects</a><a href="#contact">Contact</a></div><button className="back-top" aria-label="Back to top" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}><ArrowUp size={18} /></button></div>
-      <div className="footer-bottom"><span>© {new Date().getFullYear()} — Arif Ikbal Khan | RIF</span><span>DIGITAL EXPERIENCES & ENGINEERING</span><span>DESIGNED & DEVELOPED BY RIF <span className="lime">✳</span></span></div>
+      <div className="footer-main"><a className="wordmark footer-mark" href="#home" aria-label="rif home"><span className="footer-symbol" aria-hidden="true"><span>r</span><i /></span><span className="footer-brand-lockup"><RifWordmark /><small>DIGITAL EXPERIENCES / ENGINEERING</small></span></a><p>Building meaningful digital experiences,<br />one idea at a time.</p><div className="footer-links"><a href="#about">About</a><a href="#services">Services</a><a href="#projects">Projects</a><a href="#contact">Contact</a></div><button className="back-top" aria-label="Back to top" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}><ArrowUp size={18} /></button></div>
+      <div className="footer-bottom"><span>© {new Date().getFullYear()} — Arif Ikbal Khan | rif</span><span>DIGITAL EXPERIENCES &amp; ENGINEERING</span><span>DESIGNED &amp; DEVELOPED BY rif <span className="lime">✳</span></span></div>
     </footer>
 
-    {menuOpen && <div className="mobile-nav-overlay" onMouseDown={(event) => { if (event.target === event.currentTarget) setMenuOpen(false) }}><aside className="mobile-nav" role="dialog" aria-modal="true" aria-label="Main navigation"><div className="mobile-nav-top"><a className="wordmark" href="#home" onClick={() => setMenuOpen(false)}><span>R</span>IF<i>.</i></a><button onClick={() => setMenuOpen(false)} aria-label="Close menu"><X /></button></div><span className="eyebrow">NAVIGATE / RIF</span>{navigation.map(([label, href], index) => <a key={label} href={href} onClick={() => setMenuOpen(false)}><span>0{index + 1}</span>{label}<ArrowUpRight size={20} /></a>)}<a className="mobile-talk" href="#contact" onClick={() => setMenuOpen(false)}>Have a project in mind? <ArrowRight size={18} /></a></aside></div>}
+    {menuOpen && <div className="mobile-nav-overlay" onMouseDown={(event) => { if (event.target === event.currentTarget) setMenuOpen(false) }}><aside className="mobile-nav" role="dialog" aria-modal="true" aria-label="Main navigation"><div className="mobile-nav-top"><a className="wordmark" href="#home" onClick={() => setMenuOpen(false)} aria-label="rif home"><RifWordmark /></a><button onClick={() => setMenuOpen(false)} aria-label="Close menu"><X /></button></div><span className="eyebrow">NAVIGATE / rif</span>{navigation.map(([label, href], index) => <a key={label} href={href} onClick={() => setMenuOpen(false)}><span>0{index + 1}</span>{label}<ArrowUpRight size={20} /></a>)}<a className="mobile-talk" href="#contact" onClick={() => setMenuOpen(false)}>Have a project in mind? <ArrowRight size={18} /></a></aside></div>}
 
     {selectedProject && <ProjectModal project={selectedProject} onClose={() => setSelectedProject(null)} />}
-    <div className="cursor-hint" aria-hidden="true"><MousePointer2 size={13} /> LET'S MAKE IT REAL</div>
+    <div className="cursor-hint" aria-hidden="true"><MousePointer2 size={13} /> LET&apos;S MAKE IT REAL</div>
   </div>
 }
 
